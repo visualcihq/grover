@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://visualci.com/visualci.schema.json
+project: visualcihq/grover
+threshold: 0.1
+ignore:
+  # Chrome's default header prints the date and time of the run.
+  - snapshots: "**"
+    pdf_text_patterns:
+      - '\d{1,2}/\d{1,2}/\d{2}, \d{1,2}:\d{2} [AP]M'
