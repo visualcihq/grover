@@ -9,7 +9,7 @@ jobs:
   specs:
     runs-on: ubuntu-latest
     env:
-      PUPPETEER_VERSION: '24.10.2'
+      PUPPETEER_VERSION: '24.35.0'
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
