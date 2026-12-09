@@ -9,6 +9,7 @@ require 'stringio'
 require 'pdf-reader'
 require 'mini_magick'
 require_relative 'support/test_server'
+require_relative 'support/visualci'
 
 RSpec.configure do |config|
   config.order = 'random'

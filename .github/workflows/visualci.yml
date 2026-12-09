@@ -1,0 +1,38 @@
+name: VisualCI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  specs:
+    runs-on: ubuntu-latest
+    env:
+      PUPPETEER_VERSION: '24.10.2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Puppeteer
+        run: npm install puppeteer@${PUPPETEER_VERSION}
+      - name: Install Firefox
+        run: npx puppeteer browsers install firefox@stable
+      - name: Install Imagemagick
+        run: sudo apt-get install -y imagemagick
+      # Keeps every PDF and screenshot the specs render (spec/support/visualci.rb).
+      - name: Run tests
+        run: bundle exec rspec
+        env:
+          GROVER_NO_SANDBOX: true
+          VISUALCI_DIR: ${{ github.workspace }}/visualci
+      - uses: DocSpring/visualci/clients/github-action@v0.2.52
+        if: ${{ !cancelled() }}
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: visualci
